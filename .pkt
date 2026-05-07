@@ -1,0 +1,55 @@
+flowchart LR
+  subgraph Part1["PART 1 — Full Mesh Topology (7 Routers)"]
+    subgraph TopRow["Core Routers"]
+      R1:::router
+      R2:::router
+      R3:::router
+      R4:::router
+    end
+    subgraph BotRow["Edge Routers"]
+      R5:::router
+      R6:::router
+      R7:::router
+    end
+    SW_MESH:::switch
+
+    R1 ---|"Gi0/0/0 -- Gi0/0/0<br/>10.0.12.1/30 -- 10.0.12.2/30"| R2
+    R1 ---|"Gi0/1/0 -- Gi0/0/0<br/>10.0.13.1/30 -- 10.0.13.2/30"| R3
+    R1 ---|"Gi0/2/0 -- Gi0/0/0<br/>10.0.14.1/30 -- 10.0.14.2/30"| R4
+    R1 ---|"Gi0/3/0 -- Gi0/0/0<br/>10.0.15.1/30 -- 10.0.15.2/30"| R5
+
+    R2 ---|"Gi0/1/0 -- Gi0/1/0<br/>10.0.23.1/30 -- 10.0.23.2/30"| R3
+    R2 ---|"Gi0/2/0 -- Gi0/1/0<br/>10.0.24.1/30 -- 10.0.24.2/30"| R4
+    R2 ---|"Gi0/3/0 -- Gi0/1/0<br/>10.0.25.1/30 -- 10.0.25.2/30"| R5
+
+    R3 ---|"Gi0/2/0 -- Gi0/2/0<br/>10.0.34.1/30 -- 10.0.34.2/30"| R4
+    R3 ---|"Gi0/3/0 -- Gi0/2/0<br/>10.0.35.1/30 -- 10.0.35.2/30"| R5
+
+    R4 ---|"Gi0/3/0 -- Gi0/3/0<br/>10.0.45.1/30 -- 10.0.45.2/30"| R5
+
+    R1 ---|"Gi0/0,Gi0/1<br/>via SW-Mesh"| SW_MESH
+    R2 ---|"Gi0/0,Gi0/1<br/>via SW-Mesh"| SW_MESH
+    R3 ---|"Gi0/0,Gi0/1<br/>via SW-Mesh"| SW_MESH
+    R4 ---|"Gi0/0,Gi0/1<br/>via SW-Mesh"| SW_MESH
+    R5 ---|"Gi0/0,Gi0/1<br/>via SW-Mesh"| SW_MESH
+    R6 ---|"Gi0/0,Gi0/1,Gi0/2<br/>via SW-Mesh"| SW_MESH
+    R7 ---|"Gi0/0,Gi0/1,Gi0/2<br/>via SW-Mesh"| SW_MESH
+    R6 ---|"Gi0/0/0 -- Gi0/0/0<br/>10.0.67.1/30 -- 10.0.67.2/30"| R7
+  end
+
+  subgraph Part2["PART 2 — Router-on-a-Stick Inter-VLAN Routing"]
+    VLAN_RTR:::router
+    SW_VLAN:::switch
+    PC1:::host
+    PC2:::host
+    PC3:::host
+
+    VLAN_RTR ---|"Gi0/0 -- Gi0/1<br/>802.1Q Trunk"| SW_VLAN
+    SW_VLAN ---|"Fa0/1<br/>VLAN 10 HR"| PC1
+    SW_VLAN ---|"Fa0/2<br/>VLAN 20 IT"| PC2
+    SW_VLAN ---|"Fa0/3<br/>VLAN 30 FINANCE"| PC3
+  end
+
+  classDef router fill:#1a5276,stroke:#3498db,color:#fff
+  classDef switch fill:#1e8449,stroke:#2ecc71,color:#fff
+  classDef host fill:#616a6b,stroke:#95a5a6,color:#fff
